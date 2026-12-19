@@ -1,0 +1,221 @@
+/* Academic portfolio: Ankit Belbase
+   Plain white page, system sans-serif fonts, navy headings, blue links. */
+
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+  --muted: #555b66;
+  --heading: #1b2a41;
+  --border: #d9dde3;
+  --link: #1a56a0;
+  --link-hover: #0f3a73;
+  --measure: 46rem;
+  --font: Inter, "Source Sans 3", Arial, Helvetica, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--link-hover); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; margin: 0; font-weight: 700; }
+p { margin: 0 0 1rem; }
+
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--bg); color: var(--link); padding: .5rem 1rem; z-index: 100;
+  border: 1px solid var(--border);
+}
+.skip-link:focus { left: 0; }
+
+/* Header and navigation */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 3.5rem; gap: 1rem;
+}
+.site-name {
+  color: var(--heading); font-weight: 700; text-decoration: none; font-size: 1.05rem;
+}
+.site-name:hover { color: var(--heading); }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-nav a {
+  color: var(--text); text-decoration: none; font-size: .95rem;
+  padding: .25rem 0; border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--link); }
+.site-nav a.active { color: var(--heading); border-bottom-color: var(--heading); font-weight: 600; }
+
+.nav-toggle {
+  display: none;
+  background: var(--bg); color: var(--heading);
+  border: 1px solid var(--border); border-radius: 3px;
+  padding: .35rem .8rem; font: inherit; font-size: .9rem; cursor: pointer;
+}
+
+/* Hero */
+.hero { padding: 3.5rem 0 3rem; }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: 3rem; align-items: start;
+}
+.hero h1 { font-size: 2.1rem; margin-bottom: .35rem; }
+.role { font-size: 1.15rem; color: var(--heading); margin-bottom: .25rem; }
+.focus { color: var(--muted); margin-bottom: 1.5rem; }
+.hero-text p { max-width: var(--measure); }
+
+.portrait { margin: 0; }
+.portrait img { width: 100%; border: 1px solid var(--border); }
+
+.link-row {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+}
+.link-row a { font-weight: 600; }
+
+/* Sections */
+.section { padding: 2.75rem 0; border-top: 1px solid var(--border); }
+.section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.section h3 { font-size: 1.1rem; }
+.note { color: var(--muted); font-size: .95rem; }
+
+/* Research interests and definition lists */
+.interest-list, .skill-list, .contact-list { margin: 0; }
+.interest-list > div, .skill-list > div, .contact-list > div {
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem; padding: .9rem 0; border-top: 1px solid var(--border);
+}
+.interest-list > div:first-child, .skill-list > div:first-child, .contact-list > div:first-child { border-top: 0; padding-top: 0; }
+.interest-list dt, .skill-list dt, .contact-list dt { font-weight: 700; color: var(--heading); }
+.interest-list dd, .skill-list dd, .contact-list dd { margin: 0; max-width: var(--measure); }
+
+/* Publications */
+#publications h3 { margin: 2rem 0 .5rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+#publications h3:first-of-type { margin-top: 1.25rem; }
+.year { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+.pub-list { list-style: none; margin: 0; padding: 0; }
+.pub-list li { padding: .85rem 0; border-top: 1px solid var(--border); }
+.pub-list li:first-child { border-top: 0; }
+.pub-list p { margin: 0 0 .2rem; max-width: var(--measure); }
+.pub-title { font-weight: 600; }
+.pub-title a { color: var(--heading); text-decoration: none; }
+.pub-title a:hover { color: var(--link); text-decoration: underline; }
+.pub-authors { color: var(--text); }
+.pub-venue { color: var(--muted); font-size: .95rem; }
+.status {
+  color: var(--heading); border: 1px solid var(--border); border-radius: 3px;
+  padding: 0 .4rem; font-size: .85rem;
+}
+
+/* Projects */
+.project { padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.project:first-of-type { border-top: 0; padding-top: 0; }
+.project h3 { margin-bottom: .3rem; }
+.project p { max-width: var(--measure); margin-bottom: .6rem; }
+.project-meta { color: var(--muted); font-size: .95rem; }
+.project ul { margin: 0 0 .25rem; padding-left: 1.2rem; max-width: var(--measure); }
+.project li { margin-bottom: .25rem; }
+.project.featured {
+  border-left: 3px solid var(--heading); padding: .25rem 0 1.25rem 1.25rem; margin-bottom: .5rem;
+}
+.project.featured h3 { font-size: 1.2rem; }
+
+/* Experience and education entries */
+.entry {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--border);
+}
+.entry:first-of-type { border-top: 0; padding-top: 0; }
+.entry-date { color: var(--muted); margin: 0; }
+.entry-body h3 { margin-bottom: .15rem; }
+.entry-org { color: var(--muted); margin-bottom: .5rem; }
+.entry-body p:last-child { margin-bottom: 0; max-width: var(--measure); }
+.sub { margin: 2rem 0 .75rem; }
+.plain-list { margin: 0; padding-left: 1.2rem; max-width: var(--measure); }
+.plain-list li { margin-bottom: .35rem; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+.site-footer p { margin: 0; }
+
+/* Tablet and mobile */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 4rem; }
+  .nav-toggle { display: inline-block; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; }
+  .site-nav a { display: block; padding: .5rem 0; border-bottom: 0; }
+  .site-nav a.active { border-bottom: 0; }
+
+  .hero { padding-top: 2rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .portrait { order: -1; width: 11rem; }
+  .hero h1 { font-size: 1.75rem; }
+
+  .interest-list > div, .skill-list > div, .contact-list > div,
+  .entry { grid-template-columns: 1fr; gap: .25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .skip-link { display: none; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* Figures beside publications and projects */
+.media-item {
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start;
+}
+.media-img { display: block; border: 1px solid var(--border); background: var(--bg); padding: 4px; }
+.media-img img { width: 100%; height: auto; }
+.media-img:hover { border-color: var(--heading); }
+.media-text > :last-child { margin-bottom: 0; }
+.pub-list.plain li { display: block; }
+.project.media-item.featured { grid-template-columns: 15rem minmax(0, 1fr); }
+
+@media (max-width: 760px) {
+  .media-item, .project.media-item.featured { grid-template-columns: 1fr; gap: .75rem; }
+  .media-img { max-width: 22rem; }
+}
+
+.proceedings { max-width: var(--measure); }
+.proceedings li { margin-bottom: .75rem; }
+
+/* References */
+.ref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.ref h3 { margin-bottom: .35rem; }
+.ref p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ref-grid { grid-template-columns: 1fr; gap: 1.25rem; } }
+.site-nav ul { gap: 1.1rem; }
